@@ -1,7 +1,5 @@
-import { Component } from '@angular/core';
-import { DUMMY_USERS } from '../dummy-users'
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
-const index = Math.floor(Math.random() * DUMMY_USERS.length)
 @Component({
   selector: 'app-user',
   standalone: true,
@@ -10,5 +8,17 @@ const index = Math.floor(Math.random() * DUMMY_USERS.length)
   styleUrl: './user.component.css'
 })
 export class UserComponent {
-  selectedUser = DUMMY_USERS[index]
+  @Input({ required: true }) id!: string;
+  @Input({ required: true }) avatar!: string;
+  @Input({ required: true }) name!: string;
+
+  @Output() select = new EventEmitter
+
+  get imagePath() {
+    return 'assets/users/' + this.avatar
+  }
+
+  onSelectUser(){ 
+    this.select.emit(this.id)
+  }
 }
