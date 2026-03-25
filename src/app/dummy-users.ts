@@ -30,3 +30,11 @@ export const DUMMY_USERS = [
     avatar: 'user-6.jpg',
   },
 ];
+
+export type UserType = typeof DUMMY_USERS[number];
+
+export const empty:UserType = {    
+  id: '',
+  name: '',
+  avatar: ''
+};
