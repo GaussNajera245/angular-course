@@ -13,15 +13,14 @@ import { TaskComponent } from './task/task.component';
 })
 export class AppComponent {
   users = DUMMY_USERS;
-  selectedUser: UserType = empty
-  selectedUsersName = ''
+  selectedUser_: UserType = empty
+  selectedUserId?: string
+
+  get selectedUser() {
+    return this.users.find((user) => user.id === this.selectedUserId)!
+  }
 
   onSelectUser(id: string){
-    const choosed: UserType = this.users.find((x) => x.id == id)!
-    
-    this.selectedUser = choosed
-    this.selectedUsersName = choosed.name
-    
-    console.log("HI THERE< YOU CLICKED", choosed)
+    this.selectedUserId = id
   }
 }
