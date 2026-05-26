@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { UserType } from "../../dummy-users"
+import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { type Task } from './task.model';
 
 @Component({
   selector: 'app-task',
@@ -9,4 +9,10 @@ import { UserType } from "../../dummy-users"
   styleUrl: './task.component.css',
 })
 export class TaskComponent {
+  @Input({ required: true }) task!: Task;
+  @Output() completed = new EventEmitter
+
+  completeTask(){
+    this.completed.emit(this.task.id)
+  }
 }
