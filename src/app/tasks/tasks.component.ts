@@ -5,6 +5,7 @@ import { TaskComponent } from './task/task.component'
 import { UserComponent } from '../user/user.component'
 import { NewTaskComponent } from '../tasks/new-task/new-task.component'
 import { type NewTaskData } from './task/task.model'
+import { TasksService } from './tasks.service'
 
 @Component({
   selector: 'app-tasks',
@@ -15,63 +16,24 @@ import { type NewTaskData } from './task/task.model'
 })
 export class TasksComponent {
   @Input({ required: true }) user!: UserType;
-  // @Input({ required: true }) userId!: string;
   @Input({ required: true }) name!: string;
-
   isAddingTask = false;
-  tasks = [
-    {
-      id: 't1',
-      userId: 'u1',
-      title: 'Master Angular',
-      summary:
-        'Learn all the basic and advanced features of Angular & how to apply them.',
-      dueDate: '2025-12-31',
-    },
-    {
-      id: 't2',
-      userId: 'u3',
-      title: 'Build first prototype',
-      summary: 'Build a first prototype of the online shop website',
-      dueDate: '2024-05-31',
-    },
-    {
-      id: 't3',
-      userId: 'u3',
-      title: 'Prepare issue template',
-      summary:
-        'Prepare and describe an issue template which will help with project management',
-      dueDate: '2024-06-15',
-    }
-  ];
-
-
+  
+  // This is a convention, if you put either 'private' or 'public' on the param of the constructor
+  // AND also set the type to the Service you're using it sets a variable of the same name and instantiate
+  // the service to that variable, BUT you have to predeclare that service with a decorator in order to work
+  constructor(private tasksService: TasksService) {}
+  
   get user_tasks() {
-    return this.tasks.filter((task) => task.userId == this.user.id )
-  }
-
-  completeTask(id: string) {
-    this.tasks = this.tasks.filter( x => x.id !== id)
+    return this.tasksService.get_user_tasks( this.user.id )
   }
 
   onStartAddTask() {
     this.isAddingTask = true
   }
 
-  onCancelAddTask() {
+  onCloseAddTask() {
     this.isAddingTask = false
   }
 
-  onAddTask(taskData: NewTaskData) {
-
-    this.tasks.unshift({
-      id: Math.random().toString(),
-      userId: this.user.id,
-      title: taskData.title,
-      summary: taskData.summary,
-      dueDate: taskData.date
-    });
-
-    this.isAddingTask = false;
-  }
 }

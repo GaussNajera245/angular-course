@@ -10,7 +10,7 @@
     <ul>
         @for (task of user_tasks; track task.id) {
             <li>
-                <app-task [task]="task" (completed)="completeTask($event)"/>
+                <app-task [task]="task" />
             </li>
         }
     </ul>
@@ -18,5 +18,5 @@
 
 
 @if (isAddingTask) {
-    <app-new-task  (cancel)="onCancelAddTask()" (add)="onAddTask($event)"/>
+    <app-new-task  (close)="onCloseAddTask()" [userId]="user.id"/>
 }
