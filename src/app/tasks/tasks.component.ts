@@ -4,6 +4,7 @@ import { UserType } from "../dummy-users"
 import { TaskComponent } from './task/task.component'
 import { UserComponent } from '../user/user.component'
 import { NewTaskComponent } from '../tasks/new-task/new-task.component'
+import { type NewTaskData } from './task/task.model'
 
 @Component({
   selector: 'app-tasks',
@@ -59,5 +60,18 @@ export class TasksComponent {
 
   onCancelAddTask() {
     this.isAddingTask = false
+  }
+
+  onAddTask(taskData: NewTaskData) {
+
+    this.tasks.unshift({
+      id: Math.random().toString(),
+      userId: this.user.id,
+      title: taskData.title,
+      summary: taskData.summary,
+      dueDate: taskData.date
+    });
+
+    this.isAddingTask = false;
   }
 }
