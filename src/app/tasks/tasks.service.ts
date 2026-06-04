@@ -2,7 +2,7 @@
 import { Injectable } from '@angular/core';
 import { type NewTaskData } from './task/task.model'
 
-@Injectable({providedIn: 'root'})
+@Injectable({ providedIn: 'root' })
 export class TasksService {
   private tasks = [
     {
@@ -30,13 +30,18 @@ export class TasksService {
     }
   ];
 
+  constructor() {
+    const task = localStorage.getItem('tasks')
+    if(task) this.tasks = JSON.parse(task)
+  }
 
   get_user_tasks(userId: string) {
-    return this.tasks.filter((task) => task.userId == userId )
+    return this.tasks.filter((task) => task.userId == userId)
   }
 
   remove_task(id: string) {
-    this.tasks = this.tasks.filter( x => x.id !== id)
+    this.tasks = this.tasks.filter(x => x.id !== id);
+    this.save_task();
   }
 
   add_task(taskData: NewTaskData, userId: string) {
@@ -47,5 +52,11 @@ export class TasksService {
       summary: taskData.summary,
       dueDate: taskData.date
     });
+
+    this.save_task();
+  }
+
+  private save_task() {
+    localStorage.setItem('tasks', JSON.stringify(this.tasks))
   }
 }
