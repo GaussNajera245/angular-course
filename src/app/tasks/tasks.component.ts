@@ -1,16 +1,10 @@
 import { Component, Input } from '@angular/core'
 
 import { UserType } from "../dummy-users"
-import { TaskComponent } from './task/task.component'
-import { UserComponent } from '../user/user.component'
-import { NewTaskComponent } from '../tasks/new-task/new-task.component'
-import { type NewTaskData } from './task/task.model'
 import { TasksService } from './tasks.service'
 
 @Component({
   selector: 'app-tasks',
-  standalone: true,
-  imports: [TaskComponent, UserComponent, NewTaskComponent],
   templateUrl: './tasks.component.html',
   styleUrl: './tasks.component.css',
 })
