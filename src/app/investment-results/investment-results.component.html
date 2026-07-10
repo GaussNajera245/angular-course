@@ -1,0 +1,28 @@
+@if (annualData) {
+    <table>
+        <thead>
+            <tr>
+                <th>Year</th>
+                <th>Investment Value</th>
+                <th>Interest (Year)</th>
+                <th>Total Interest</th>
+                <th>Invested Capital</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @for (data of annualData; track data.id) {
+                <tr>
+                    <td>{{data.year}}</td>
+                    <td>{{data.valueEndOfYear}}</td>
+                    <td>{{data.interest}}</td>
+                    <td>{{data.totalInterest}}</td>
+                    <td>{{data.totalAmountInvested}}</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+} 
+@else {
+<h2>No data</h2>
+}

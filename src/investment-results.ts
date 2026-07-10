@@ -24,8 +24,21 @@ function calculateInvestmentResults(
       annualInvestment: annualInvestment,
       totalInterest: totalInterest,
       totalAmountInvested: initialInvestment + annualInvestment * year,
+      id: Math.random()
     });
-  }
+  } 
 
   return annualData;
 }
+
+export default calculateInvestmentResults;
+
+export type AnnualDataType = {
+      year: number,
+      interest: any;
+      valueEndOfYear: any,
+      annualInvestment: any,
+      totalInterest: any,
+      totalAmountInvested: any,
+      id: number, 
+}[] | undefined;
