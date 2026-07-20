@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, input } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 
 import { AnnualDataType } from '../../investment-results';
@@ -11,5 +11,5 @@ import { AnnualDataType } from '../../investment-results';
   styleUrl: './investment-results.component.css'
 })
 export class InvestmentResultsComponent {
-  @Input() annualData: AnnualDataType;
+  annualData = input<AnnualDataType>();
 }

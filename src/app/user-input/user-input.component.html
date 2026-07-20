@@ -1,30 +1,27 @@
 <form (ngSubmit)="submit_calc()">
-    <div class="input-group">
-        <p>
+    <section class="input-group">
+        <article>
             <label for="initialInvestment">Initial Investment</label>
             <input type="number" id="initialInvestment" name="initialInvestment" [(ngModel)]="initialInvestment" />
-        </p>
+        </article>
 
-        <p>
+        <article>
             <label for="annualInvestment">Annual Investment</label>
             <input type="number" id="annualInvestment" name="annualInvestment" [(ngModel)]="annualInvestment" />
-        </p>
-    </div>
+        </article>
+    </section>
 
-    <div class="input-group">
+    <section class="input-group">
+        <article>
+            <label for="expectedReturn">Expected Return</label>
+            <input type="number" id="expectedReturn" name="expectedReturn" [(ngModel)]="expectedReturn" />
+        </article>
 
-            <p>
-                <label for="expectedReturn">Expected Return</label>
-                <input type="number" id="expectedReturn" name="expectedReturn" [(ngModel)]="expectedReturn" />
-            </p>
+        <article>
+            <label for="duration">Duration</label>
+            <input type="number" id="duration" name="duration" [(ngModel)]="duration" />
+        </article>
+    </section>
 
-            <p>
-                <label for="duration">Duration</label>
-                <input type="number" id="duration" name="duration" [(ngModel)]="duration" />
-            </p>
-    </div>
-
-    <p>
-        <button type="submit">Calculate</button>
-    </p>
+    <button type="submit">Calculate</button>
 </form>

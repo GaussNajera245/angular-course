@@ -48,3 +48,7 @@ button {
 button:hover {
   background-color: #aaf1d6;
 }
+
+article, button { 
+  margin: 8px 0px
+}

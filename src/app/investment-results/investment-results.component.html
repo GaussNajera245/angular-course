@@ -1,4 +1,4 @@
-@if (!annualData) {
+@if (!annualData()) {
     <p class="center">Please enter som values and press "Calculate".</p>
 } @else {
     <table>
@@ -13,7 +13,7 @@
         </thead>
     
         <tbody>
-            @for (data of annualData; track data.id) {
+            @for (data of annualData(); track data.id) {
                 <tr>
                     <td>{{data.year}}</td>
                     <td>{{data.valueEndOfYear | currency}}</td>
