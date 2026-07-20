@@ -1,4 +1,6 @@
-@if (annualData) {
+@if (!annualData) {
+    <p class="center">Please enter som values and press "Calculate".</p>
+} @else {
     <table>
         <thead>
             <tr>
@@ -9,20 +11,17 @@
                 <th>Invested Capital</th>
             </tr>
         </thead>
-
+    
         <tbody>
             @for (data of annualData; track data.id) {
                 <tr>
                     <td>{{data.year}}</td>
-                    <td>{{data.valueEndOfYear}}</td>
-                    <td>{{data.interest}}</td>
-                    <td>{{data.totalInterest}}</td>
-                    <td>{{data.totalAmountInvested}}</td>
+                    <td>{{data.valueEndOfYear | currency}}</td>
+                    <td>{{data.interest | currency}}</td>
+                    <td>{{data.totalInterest | currency}}</td>
+                    <td>{{data.totalAmountInvested | currency}}</td>
                 </tr>
             }
         </tbody>
     </table>
-} 
-@else {
-<h2>No data</h2>
 }

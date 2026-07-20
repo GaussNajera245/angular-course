@@ -15,6 +15,5 @@ export class AppComponent {
 
   onInvestmentArrived(annualData: AnnualDataType) {
     this.investmentResult = annualData;
-    console.log({annualData})
   }
 }
