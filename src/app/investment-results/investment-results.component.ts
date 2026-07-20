@@ -1,7 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 
-import { AnnualDataType } from '../../investment-results';
+import { InvestmentService } from '../investment.service';
 
 @Component({
   selector: 'app-investment-results',
@@ -11,5 +11,8 @@ import { AnnualDataType } from '../../investment-results';
   styleUrl: './investment-results.component.css'
 })
 export class InvestmentResultsComponent {
-  annualData = input<AnnualDataType>();
+  private investmentService = inject(InvestmentService)
+
+  // annualData = this.investmentService.resultData.asReadonly(); //alternative 
+  annualData = computed(() => this.investmentService.resultData());
 }
